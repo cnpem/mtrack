@@ -8,8 +8,8 @@ import Config
 config :mouse_tracker, MouseTrackerWeb.Endpoint,
   cache_static_manifest: "priv/static/cache_manifest.json"
 
-# Always on: Caddy (docker-compose.yml) terminates TLS and forwards X-Forwarded-Proto,
-# and this app is only ever deployed behind it. This must be compile-time, not a
+# Always on: a reverse proxy (the IT team's Nginx Proxy Manager) terminates TLS and
+# forwards X-Forwarded-Proto, and this app is only ever deployed behind it. This must be compile-time, not a
 # runtime/env-var toggle: Phoenix.Endpoint decides at compile time whether to inject
 # the Plug.SSL plug at all (`Application.compile_env(_, [_, :force_ssl])` in
 # deps/phoenix/lib/phoenix/endpoint.ex) — setting this only in config/runtime.exs
