@@ -85,8 +85,10 @@ if config_env() == :prod do
   host = System.get_env("PHX_HOST") || "example.com"
 
   # force_ssl itself is fixed at compile time (config/prod.exs) — always on, since this
-  # app only ever runs behind Caddy's TLS termination. `url:` just needs to reflect that
-  # for generating correct absolute URLs (magic links, etc).
+  # app only ever runs behind the reverse proxy's TLS termination (Nginx Proxy Manager).
+  # `url:` just needs to reflect that for generating correct absolute URLs (OIDC
+  # redirect URI, etc). PHX_HOST must be the public domain NPM serves, not the VM's IP —
+  # it is also what LiveView's websocket check_origin compares against.
   config :mouse_tracker, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
   config :mouse_tracker, MouseTrackerWeb.Endpoint,
